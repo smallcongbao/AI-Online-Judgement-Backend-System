@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: user-services
+  cloud:
+    nacos:
+      server-addr: localhost:8848
+
+server:
+  port: 8010
+
+swagger:
+  enable: true
+  application-name: ${spring.application.name}
+  application-version: 1.0
+  application-description: 用户模块api文档
+  try-host: http://localhost:${server.port}
