@@ -1,0 +1,49 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+scrape_configs:
+  # Prometheus自身监控
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Spring Boot应用监控
+  - job_name: 'spring-boot-apps'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: 
+        - 'host.docker.internal:8000'  # gateway-service
+        - 'host.docker.internal:8010'  # user-service
+        - 'host.docker.internal:8020'  # problem-service
+        - 'host.docker.internal:8030'  # judge-service
+        - 'host.docker.internal:8040'  # submission-service
+        - 'host.docker.internal:8050'  # contest-service
+        - 'host.docker.internal:8060'  # discussion-service
+        - 'host.docker.internal:8070'  # ai-service
+        - 'host.docker.internal:8080'  # test-service
+        - 'host.docker.internal:8090'  # notification-service
+
+  # MySQL监控
+  - job_name: 'mysql'
+    static_configs:
+      - targets: ['mysql:3306']
+
+  # Redis监控
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:6379']
+
+  # RabbitMQ监控
+  - job_name: 'rabbitmq'
+    static_configs:
+      - targets: ['rabbitmq:15692']
+
+  # go-judge监控
+  - job_name: 'go-judge'
+    static_configs:
+      - targets: ['go-judge:5051']

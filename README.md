@@ -17,29 +17,61 @@
 - **消息队列**: RabbitMQ
 - **容器化**: Docker + Kubernetes
 
-## 微服务架构
+## 目录结构
+
+现在项目已经完整搭建，具体结构如下：
 
 ```
 backend-project/
-├── docs/                           # 项目文档
-│   └── 后端项目需求文档.md
-├── gateway-service/                # 网关服务 (8000)
-├── user-service/                   # 用户服务 (8010-8019)
-├── problem-service/                # 题目服务 (8020-8029)
-├── judge-service/                  # 判题服务 (8030-8039)
-├── submission-service/             # 提交服务 (8040-8049)
-├── contest-service/                # 竞赛服务 (8050-8059)
-├── discussion-service/             # 讨论服务 (8060-8069)
-├── ai-service/                     # AI服务 (8070-8079)
-├── test-service/                   # 测试服务 (8080-8089)
-├── notification-service/           # 通知服务 (8090-8099)
-├── common/                         # 公共模块
-│   ├── common-core/                # 核心工具类
-│   ├── common-security/            # 安全认证
-│   ├── common-database/            # 数据库配置
-│   └── common-redis/               # Redis配置
-├── docker-compose.yml              # Docker编排
-└── README.md                       # 项目说明
+├── common/                           # 公共模块
+│   ├── common-core/                   # 核心工具类
+│   │   ├── src/main/java/com/congbao/core/
+│   │   │   ├── common/                 # 通用类（响应结果、分页等）
+│   │   │   ├── domain/                 # 基础实体类
+│   │   │   ├── exception/              # 异常处理
+│   │   │   └── utils/                  # 工具类
+│   │   └── pom.xml
+│   ├── common-security/               # 安全认证
+│   ├── common-database/               # 数据库配置
+│   ├── common-redis/                  # Redis配置
+│   └── pom.xml
+├── gateway-service/                  # 网关服务 (8000)
+│   ├── src/main/java/com/congbao/gateway/
+│   │   └── config/                 # 网关配置（限流、路由等）
+│   ├── src/main/resources/
+│   │   └── application.yml         # 网关路由配置
+│   └── pom.xml
+├── user-service/                     # 用户服务 (8010-8019)
+│   ├── src/main/java/com/congbao/user/
+│   │   └── Controller/
+│   │       └── UserController.java  # 用户API控制器
+│   └── src/main/resources/application.yml
+├── problem-service/                  # 题目服务 (8020-8029)
+├── judge-service/                    # 判题服务 (8030-8039)
+├── submission-service/               # 提交服务 (8040-8049)
+├── contest-service/                  # 竞赛服务 (8050-8059)
+├── discussion-service/               # 讨论服务 (8060-8069)
+├── ai-service/                       # AI服务 (8070-8079)
+├── test-service/                     # 测试服务 (8080-8089)
+├── notification-service/             # 通知服务 (8090-8099)
+├── config/                           # 配置文件
+│   ├── nginx.conf                    # Nginx配置
+│   ├── redis.conf                    # Redis配置
+│   └── prometheus.yml                # Prometheus配置
+├── sql/                              # 数据库脚本
+│   ├── 01_init_tables.sql            # 数据表初始化
+│   ├── 02_extend_tables.sql          # 扩展表结构
+│   ├── 03_init_data.sql              # 初始数据
+│   └── 04_nacos_config.sql           # Nacos配置数据库
+├── docs/                             # 项目文档
+│   ├── 部署指南.md                  # 部署文档
+│   ├── API接口文档.md               # API文档
+│   └── 开发规范.md                  # 开发规范
+├── docker-compose.yml                # Docker编排文件
+├── start.sh                          # Linux/Mac启动脚本
+├── start.bat                         # Windows启动脚本
+├── pom.xml                           # 根pom文件
+└── README.md                         # 项目说明
 ```
 
 ## 核心功能模块
@@ -123,6 +155,43 @@ backend-project/
 - go-judge环境
 
 ## 快速启动
+
+### 方式一：使用启动脚本（推荐）
+
+**Linux/Mac系统:**
+```bash
+# 给脚本执行权限
+chmod +x start.sh
+
+# 启动所有服务
+./start.sh start
+
+# 查看服务状态
+./start.sh status
+
+# 查看特定服务日志
+./start.sh logs user-service
+
+# 停止所有服务
+./start.sh stop
+```
+
+**Windows系统:**
+```cmd
+# 启动所有服务
+start.bat start
+
+# 查看服务状态
+start.bat status
+
+# 查看特定服务日志
+start.bat logs user-service
+
+# 停止所有服务
+start.bat stop
+```
+
+### 方式二：手动启动
 
 ### 1. 环境准备
 

@@ -6,8 +6,8 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
 @SpringBootApplication
 @EnableDiscoveryClient
-public class CommonCoreMainApplication {
+public class CoreMainApplication {
     public static void main(String[] args) {
-        SpringApplication.run(CommonCoreMainApplication.class, args);
+        SpringApplication.run(CoreMainApplication.class, args);
     }
 }
